@@ -1,0 +1,129 @@
+@import "@styles/variable.module.scss";
+@import "@styles/mixin.module.scss";
+
+.container {
+  @include flex_box_custom(center, center, 20px);
+  flex-direction: column;
+
+  // RESPONSIVE WIDTH
+  width: 30%; // Desktop
+  @media (max-width: 1024px) {
+    width: 100%; // Mobile full width
+    max-width: 500px; // Giới hạn cho đẹp
+  }
+
+  .totalContainer {
+    @include flex_box_custom(center, center, 20px);
+    flex-direction: column;
+    width: 100%;
+    padding: 30px;
+    font-size: 15px;
+    border: 2px solid black;
+    margin-bottom: 20px;
+    box-sizing: border-box; // Đảm bảo padding không làm nở box
+
+    .title {
+      @include flex_box_custom(flex-start, flex-start, 0px);
+      font-size: 14px;
+      text-transform: uppercase;
+      color: $primary_color;
+      width: 100%;
+      height: 30px;
+    }
+
+    .tableTotal {
+      flex-direction: column;
+      width: 100%;
+      border-top: 1px solid #e1e1e1;
+      padding-top: 20px;
+
+      td {
+        font-size: 20px;
+        color: $primary_color;
+      }
+
+      .topLeft {
+        text-align: left;
+        vertical-align: top;
+        padding: 0 15px 15px 0;
+        font-size: 16px;
+        color: $thr_color;
+      }
+
+      .topRight {
+        text-align: right;
+        vertical-align: top;
+        padding: 0 0 15px 15px;
+        font-size: 16px;
+        color: $thr_color;
+      }
+
+      .bottomLeft {
+        text-align: left;
+        vertical-align: bottom;
+        padding: 15px 15px 0 0;
+        font-size: 20px;
+        color: $primary_color;
+      }
+
+      .bottomRight {
+        text-align: right;
+        vertical-align: bottom;
+        padding: 15px 0 0 15px;
+        font-size: 20px;
+        color: $primary_color;
+      }
+    }
+
+    .btnContainer {
+      @include flex_box_custom(center, center, 5px);
+      flex-direction: column;
+      width: 100%;
+      gap: 10px; // Thêm gap cho đẹp
+
+      // Sửa button trong này (nếu button là component con, có thể cần class global hoặc chỉnh trực tiếp prop style)
+      button {
+        width: 100% !important;
+      }
+    }
+  }
+}
+
+.methodPaymentContainer {
+  @include flex_box_custom(center, center, 15px);
+  flex-direction: column;
+  width: 100%;
+
+  .imgPaymentContainer {
+    @include flex_box_custom(center, center, 15px);
+    position: relative;
+    padding: 30px 50px 20px 50px;
+    font-size: 15px;
+    border: 1px solid #e1e1e1;
+    width: 100%;
+    flex-wrap: wrap; // Cho icon xuống dòng nếu màn nhỏ
+    box-sizing: border-box;
+
+    .titlePayment {
+      position: absolute;
+      top: -10px;
+      background-color: $white_color;
+      padding: 0 30px;
+      white-space: nowrap; // Không xuống dòng title
+
+      @media (max-width: 480px) {
+        font-size: 12px;
+        padding: 0 10px;
+      }
+    }
+
+    img {
+      margin-bottom: 5px;
+    }
+  }
+  .subTitlePayment {
+    font-size: 14px;
+    color: $thr_color;
+    text-align: center;
+  }
+}

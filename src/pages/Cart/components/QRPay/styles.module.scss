@@ -1,0 +1,440 @@
+/* --- Biến màu (Light Mode) --- */
+$bg-main: #f9fafb; // Nền tổng thể: Xám rất nhạt
+$bg-card: #ffffff; // Nền thẻ: Trắng
+$text-primary: #111827; // Chữ chính: Đen đậm
+$text-secondary: #6b7280; // Chữ phụ: Xám
+$accent-red: #f04444; // Màu đỏ điểm nhấn (cho QR corner, progress bar)
+$border-color: #e5e7eb; // Viền: Xám nhạt
+$btn-bg: #f3f4f6; // Nền nút: Xám nhạt
+$btn-hover: #e5e7eb; // Nền nút khi hover
+$scan-line: #f36a6a; // Vạch quét đỏ
+
+/* --- Container chính --- */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; // Chia 2 cột đều nhau
+  gap: 60px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 40px;
+  background-color: $bg-main;
+  color: $text-primary;
+  align-items: flex-start;
+  border-radius: 12px; // Bo góc nhẹ container lớn
+
+  h2 {
+    font-size: 1.5rem; // 24px
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: $text-primary;
+    text-align: center;
+  }
+}
+
+/* --- Cột Trái: QR Section --- */
+.qrSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  .qrCodeWrapper {
+    position: relative;
+    padding: 24px;
+    background: $bg-card;
+    border-radius: 16px;
+    border: 1px solid $border-color;
+    max-width: 320px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); // Bóng đổ nhẹ
+    overflow: hidden; // Để vạch quét không lòi ra ngoài
+
+    // Hiệu ứng vạch quét
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: $scan-line;
+      box-shadow: 0 0 4px $scan-line;
+      opacity: 0.8;
+      animation: scan 2.5s ease-in-out infinite;
+      z-index: 10;
+    }
+  }
+
+  .qrFrame {
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+    pointer-events: none; // Không chặn click
+  }
+
+  // 4 góc trang trí
+  .frameCorner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid $accent-red;
+
+    &.topLeft {
+      top: 0;
+      left: 0;
+      border-right: none;
+      border-bottom: none;
+    }
+    &.topRight {
+      top: 0;
+      right: 0;
+      border-left: none;
+      border-bottom: none;
+    }
+    &.bottomLeft {
+      bottom: 0;
+      left: 0;
+      border-right: none;
+      border-top: none;
+    }
+    &.bottomRight {
+      bottom: 0;
+      right: 0;
+      border-left: none;
+      border-top: none;
+    }
+  }
+
+  .qrImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .qrCaption {
+    font-size: 0.9rem;
+    color: $text-secondary;
+    margin-top: 20px;
+    max-width: 300px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .buttonGroup {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    a {
+      text-decoration: none;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: $bg-card;
+      color: $text-primary;
+      border: 1px solid $border-color;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+      &:hover {
+        background-color: $btn-hover;
+        border-color: #d1d5db;
+        transform: translateY(-1px);
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+}
+
+/* --- Cột Phải: Details Section --- */
+.detailsSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .detailsCard {
+    background-color: $bg-card;
+    border-radius: 16px;
+    border: 1px solid $border-color;
+    padding: 30px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+
+  .bankInfo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed $border-color; // Viền nét đứt
+    margin-bottom: 20px;
+
+    .bankLogo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: contain;
+      border: 1px solid $border-color;
+      padding: 2px;
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      span {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: $text-primary;
+      }
+      small {
+        font-size: 0.9rem;
+        color: $text-secondary;
+      }
+    }
+  }
+
+  .detailsList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .detailItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+
+    // Label bên trái
+    span:first-child {
+      font-size: 0.95rem;
+      color: $text-secondary;
+    }
+
+    &.totalAmount {
+      margin-top: 15px;
+      padding-top: 20px;
+      border-top: 1px dashed $border-color;
+
+      span:first-child,
+      strong {
+        // Label "Tổng Tiền"
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $text-primary;
+      }
+    }
+  }
+
+  .valueContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    strong {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-primary;
+      text-align: right;
+    }
+
+    .descriptionText {
+      font-family: monospace; // Font đơn cách dễ nhìn mã
+      background: $btn-bg;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: $accent-red;
+    }
+
+    .totalAmountValue {
+      color: $accent-red;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+  }
+
+  .copyButton {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: $text-secondary;
+    padding: 6px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s;
+
+    &:hover {
+      background-color: $btn-bg;
+      color: $text-primary;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+/* --- Đồng hồ đếm ngược --- */
+.timerContainer {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 24px;
+  text-align: center;
+  background-color: #fff4f4; // Nền đỏ rất nhạt cảnh báo
+  border: 1px solid #fecaca;
+  padding: 16px;
+  border-radius: 12px;
+
+  p {
+    font-size: 0.85rem;
+    color: #991b1b;
+    margin: 0 0 4px 0;
+    font-weight: 500;
+  }
+
+  .timerText {
+    font-size: 2rem;
+    font-family: monospace;
+    font-weight: 700;
+    color: $accent-red;
+    letter-spacing: 1px;
+  }
+
+  .progressBar {
+    width: 100%;
+    height: 6px;
+    background-color: #fee2e2;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  .progressFill {
+    height: 100%;
+    background-color: $accent-red;
+    border-radius: 4px;
+    transition: width 1s linear;
+  }
+}
+
+/* --- Màn hình Hủy đơn hàng --- */
+.cancelledContainer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: $bg-card;
+  padding: 60px 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  max-width: 500px;
+  margin: 0 auto;
+
+  .cancelledIcon {
+    color: $accent-red;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 6px rgba(240, 68, 68, 0.2));
+  }
+
+  h2 {
+    color: $text-primary;
+    font-size: 1.8rem;
+    margin: 0 0 10px 0;
+  }
+
+  p {
+    font-size: 1rem;
+    color: $text-secondary;
+    line-height: 1.6;
+  }
+}
+
+/* --- Animation Quét --- */
+@keyframes scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* --- Responsive Mobile & Tablet --- */
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr; // Chuyển thành 1 cột
+    gap: 40px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 90%; // Cách lề 1 chút
+  }
+
+  .qrSection {
+    .qrCodeWrapper {
+      max-width: 260px; // Nhỏ lại chút trên mobile
+    }
+  }
+
+  .detailsSection {
+    .detailsCard {
+      padding: 20px;
+    }
+
+    // Thu nhỏ font trên mobile
+    .valueContainer {
+      strong {
+        font-size: 0.95rem;
+      }
+      .totalAmountValue {
+        font-size: 1.2rem;
+      }
+      .descriptionText {
+        max-width: 150px;
+        font-size: 0.85rem;
+      }
+    }
+  }
+
+  .buttonGroup {
+    flex-direction: column; // Nút xếp dọc
+    width: 100%;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}

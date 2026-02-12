@@ -1,0 +1,69 @@
+.scrollToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 99;
+  cursor: pointer;
+
+  /* --- THÊM NỀN VÀ BÓNG ĐỔ --- */
+  background-color: #ffffff; /* Nền trắng cho nút */
+  border-radius: 50%; /* Làm tròn nút */
+  // Bóng đổ mềm tạo chiều sâu 3D như thiết kế
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  /* Ẩn hiện mượt mà */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.9); // Thêm scale nhẹ khi ẩn
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Căn giữa nội dung bên trong */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); // Bóng đổ đậm hơn khi hover
+    .iconWrapper {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+.progressRing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Xoay -90 độ để điểm bắt đầu ở đỉnh (12 giờ) */
+  transform: rotate(-90deg);
+  pointer-events: none;
+
+  circle {
+    transition: stroke-dashoffset 0.1s ease-out;
+  }
+}
+
+.iconWrapper {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  transition: transform 0.5s ease;
+  /* --- CHỈNH KÍCH THƯỚC ICON NHỎ LẠI --- */
+  font-size: 18px; // Kích thước mũi tên nhỏ gọn hơn (khoảng 18-20px là đẹp)
+  z-index: 10;
+  pointer-events: none;
+
+  // Đảm bảo icon đậm nét
+  svg {
+    stroke-width: 2; // Nếu dùng react-icons feather hoặc các loại stroke icon
+    // Hoặc nếu dùng FontAwesome solid thì nó tự đậm
+  }
+}

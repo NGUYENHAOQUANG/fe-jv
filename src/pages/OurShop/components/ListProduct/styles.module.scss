@@ -1,0 +1,53 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+// Style cho chế độ LƯỚI (Grid View)
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); // Mặc định 4 cột
+  gap: 20px; // Khoảng cách giữa các sản phẩm
+  margin-top: 20px;
+
+  // Tablet ngang (Laptop nhỏ)
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr); // 3 cột
+  }
+
+  // Tablet dọc & Mobile lớn
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr); // 2 cột
+  }
+
+  // Mobile nhỏ
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(1, 1fr); // 1 cột (hoặc 2 tùy thiết kế)
+    gap: 15px;
+  }
+}
+
+// Style cho chế độ DANH SÁCH (List View)
+.gridContainer {
+  // Lưu ý: Tên class này bạn đặt trong JS là gridContainer nhưng dùng cho List View
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.btnLoadMore {
+  @include flex_box_custom(center, center, 0px);
+  margin-top: 40px;
+  margin-bottom: 40px; // Thêm margin bottom để không sát footer
+}
+
+.iconLoading {
+  animation: identifier 0.5s infinite linear;
+  @keyframes identifier {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}

@@ -1,0 +1,100 @@
+@import "@styles/mixin.module.scss";
+
+.container {
+  margin-top: 100px;
+  background-color: #eeeeee;
+  width: 100%; // SỬA: Dùng 100% thay vì 100vw để tránh thanh cuộn ngang
+  padding: 40px 0;
+  text-align: center;
+  font-size: 15px;
+  overflow: hidden; // Tránh tràn ảnh parallax
+}
+
+.header {
+  margin-bottom: 20px;
+  font-family: "Jost", sans-serif;
+}
+
+.breadcrumb {
+  cursor: pointer;
+  transition: 0.3s;
+  margin-right: 10px;
+}
+
+// Class mới thay thế cho inline style
+.containerInner {
+  padding: 40px 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  // Responsive: Tablet & Mobile
+  @media (max-width: 1024px) {
+    padding: 40px 20px;
+    flex-direction: column; // Xếp dọc
+    gap: 50px;
+  }
+}
+
+.imageBox {
+  display: flex;
+  flex-direction: row;
+  justify-content: center; // Mobile căn giữa ảnh
+  align-items: center;
+  gap: 5px;
+  margin-right: 100px;
+  padding-top: 50px;
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  // Responsive
+  @media (max-width: 1024px) {
+    margin-right: 0; // Bỏ margin phải
+    padding-top: 0;
+  }
+
+  @media (max-width: 768px) {
+    img {
+      width: 45%; // Thu nhỏ ảnh trên mobile
+    }
+  }
+}
+
+.contentBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 500px;
+  text-align: left;
+  gap: 30px;
+
+  // Responsive: Mobile căn giữa chữ
+  @media (max-width: 1024px) {
+    align-items: center;
+    text-align: center;
+  }
+
+  .title {
+    font-family: "Jost", sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 48px;
+    color: #111;
+
+    @media (max-width: 768px) {
+      font-size: 28px; // Giảm size chữ
+    }
+  }
+
+  .subTitle {
+    font-family: "Open Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 28px;
+    color: #555555;
+  }
+}

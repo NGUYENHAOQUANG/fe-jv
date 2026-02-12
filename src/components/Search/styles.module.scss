@@ -1,0 +1,198 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  position: relative;
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background-color: #0000004d;
+    z-index: 1000;
+  }
+
+  .mainContainer {
+    @include flex_box_custom(start, center, 60px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh; // Đảm bảo full chiều cao để scroll được
+    background-color: $white_color;
+    z-index: 1001;
+    padding: 25px 0;
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: transform 0.6s ease-in-out, opacity 0.9s ease-in-out;
+
+    // Thêm scroll dọc cho mobile
+    overflow-y: auto;
+
+    &.slideMainContainer {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .close {
+      position: absolute;
+      top: 20px; // Tăng khoảng cách chút cho dễ bấm trên mobile
+      right: 20px;
+      cursor: pointer;
+      transition: all 0.5s ease-in-out;
+      z-index: 1002; // Đảm bảo luôn nổi lên trên
+
+      &:hover {
+        transform: rotate(-180deg);
+      }
+    }
+
+    flex-direction: column;
+    .search {
+      @include flex_box_custom(center, center, 20px);
+      flex-direction: column;
+      width: 100%; // Đảm bảo container full width để căn giữa con
+
+      .title {
+        font-weight: 400;
+        font-size: 24px;
+        color: #333;
+        text-align: center;
+        text-transform: capitalize;
+        padding: 0 15px; // Padding cho mobile không bị sát lề
+      }
+
+      .func {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        overflow: hidden;
+        padding: none;
+
+        // RESPONSIVE: Giữ 750px trên desktop, co giãn trên mobile
+        width: 90%;
+        max-width: 750px;
+
+        select {
+          padding: 10px 10px;
+          text-transform: capitalize;
+          font-size: 14px;
+          color: #333;
+          outline: none;
+          border-right: 1px solid #ddd;
+          border-left: none;
+          border-top: none;
+          border-bottom: none;
+          background: #fff;
+
+          // Ẩn select trên mobile để ô input rộng hơn
+          @media (max-width: 600px) {
+            display: none;
+          }
+        }
+
+        input {
+          flex: 1;
+          border: none;
+          padding: 10px 15px;
+          font-size: 16px;
+          outline: none;
+          min-width: 0; // Fix lỗi flex item không co lại
+        }
+
+        .btn {
+          @include flex_box_custom(center, center, 5px);
+          background: black;
+          color: #fff;
+          border: none;
+          width: 120px;
+          height: 40px;
+          font-size: 12px;
+          outline: none;
+          cursor: pointer;
+          text-transform: uppercase;
+          font-weight: 400;
+          white-space: nowrap; // Không xuống dòng chữ
+
+          &:hover {
+            opacity: 0.8;
+          }
+
+          // Thu gọn nút trên mobile
+          @media (max-width: 600px) {
+            width: 50px; // Chỉ hiện icon
+            font-size: 0; // Ẩn chữ "Search"
+
+            // Hiển thị lại icon size (vì font-size: 0 sẽ ẩn text)
+            svg {
+              font-size: 20px;
+            }
+          }
+        }
+      }
+
+      .trending {
+        @include flex_box_custom(center, center, 5px);
+        padding: 5px;
+        flex-wrap: wrap; // Cho phép xuống dòng nếu nhiều từ khóa
+        padding: 0 15px;
+
+        p {
+          font-size: 16px;
+          color: #555;
+          font-weight: 500;
+          margin-right: 10px;
+          font-weight: 400;
+          white-space: nowrap;
+        }
+
+        // Mobile: Căn giữa trending
+        @media (max-width: 600px) {
+          justify-content: center;
+          p {
+            width: 100%;
+            text-align: center;
+            margin-right: 0;
+            margin-bottom: 5px;
+          }
+        }
+      }
+    }
+
+    .result {
+      @include flex_box_custom(center, center, 20px);
+      flex-direction: column;
+
+      // RESPONSIVE: Giữ 1250px trên desktop, co giãn trên tablet/mobile
+      width: 100%;
+      max-width: 1250px;
+      padding: 0 15px; // Padding an toàn 2 bên
+
+      .product {
+        width: 100%;
+        margin-bottom: 10px;
+        @include flex_box_custom(start, center, 20px);
+        flex-wrap: wrap;
+
+        // Căn giữa sản phẩm trên màn hình nhỏ
+        @media (max-width: 1280px) {
+          justify-content: center;
+        }
+      }
+
+      .title {
+        font-weight: 400;
+        font-size: 24px;
+        color: #333;
+        text-align: center;
+        text-transform: capitalize;
+      }
+
+      .noResults {
+        font-size: 16px;
+        color: #555;
+        padding: 30px 0;
+        text-align: center;
+        font-style: italic;
+      }
+    }
+  }
+}

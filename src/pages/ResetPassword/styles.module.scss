@@ -1,0 +1,67 @@
+@import "@styles/variable.module.scss";
+@import "@styles/mixin.module.scss";
+
+.container {
+  width: 100%;
+  max-width: 500px; // Giới hạn chiều rộng để form không bị bè ra
+  margin: 100px auto; // Canh giữa theo chiều ngang, cách top 100px
+  background-color: #ffffff;
+  border-radius: 8px; // Bo góc
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); // Đổ bóng nhẹ tạo chiều sâu
+  display: flex;
+  flex-direction: column;
+
+  // Lưu ý: Trong JSX bạn đang để style={{ padding: "20px" }}
+  // Bạn có thể xóa inline style đó và dùng padding ở đây:
+  // padding: 40px;
+
+  // Responsive cho màn hình nhỏ
+  @media (max-width: 768px) {
+    margin: 40px auto;
+    width: 90%;
+    box-shadow: none; // Trên mobile có thể bỏ bóng để trông phẳng hơn
+    border: 1px solid #eee;
+  }
+}
+
+.header {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center; // Canh giữa tiêu đề
+  align-items: center;
+
+  // Tùy chỉnh màu sắc tiêu đề nếu cần
+  color: #333;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn {
+  margin-top: 30px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  // Đảm bảo nút bấm full chiều rộng
+  :global(button) {
+    width: 100%;
+    height: 45px; // Tăng chiều cao nút bấm một chút cho dễ bấm
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+// Animation xoay tròn cho icon loading
+.iconLoading {
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

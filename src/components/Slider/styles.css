@@ -1,0 +1,21 @@
+.slick-arrow {
+  color: #333;
+}
+.slick-next {
+  right: -25px;
+  z-index: 1000;
+  width: 30px;
+  height: 30px;
+}
+
+.slick-prev {
+  left: -25px;
+  z-index: 1000;
+  width: 30px;
+  height: 30px;
+}
+
+.slick-arrow:hover {
+  color: #e1e1e1;
+  transition: all 0.3s ease-in-out;
+}

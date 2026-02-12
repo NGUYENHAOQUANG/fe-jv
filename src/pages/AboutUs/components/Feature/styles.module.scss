@@ -1,0 +1,38 @@
+@import "@styles/mixin.module.scss";
+
+.container {
+  @include flex_box_custom(flex-start, center, 10px);
+  flex-direction: column;
+  text-align: center;
+
+  // Desktop: Giữ nguyên width ~200px hoặc set %
+  width: 23%;
+
+  // Tablet: 2 cột
+  @media (max-width: 991px) {
+    width: 45%;
+    margin-bottom: 30px;
+  }
+  // Mobile: 1 cột full
+  @media (max-width: 600px) {
+    width: 100%;
+  }
+
+  img {
+    margin-bottom: 15px;
+  }
+  .t {
+    margin-bottom: 20px;
+    font-family: "Jost", Sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #111;
+  }
+  .d {
+    font-family: "DM Sans", Sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 25px;
+    color: #777;
+  }
+}

@@ -1,0 +1,106 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  padding: 0px 20px 0px 20px;
+
+  .title {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .boxRemember {
+    @include flex_box_custom(start, center, 10px);
+    margin-bottom: 30px;
+
+    span {
+      font-size: 14px;
+      color: $thr_color;
+      text-align: center;
+      cursor: pointer;
+    }
+  }
+
+  .btn {
+    @include flex_box_custom(center, center, 0px);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+    color: #888;
+    font-size: 13px;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #ddd;
+    }
+
+    &::before {
+      margin-right: 10px;
+    }
+
+    &::after {
+      margin-left: 10px;
+    }
+  }
+
+  .googleContainer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 10px;
+
+    > div {
+      width: 100% !important;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  .lostpw {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: $thr_color;
+    text-align: center;
+
+    span,
+    div {
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+
+      &:hover {
+        opacity: 0.7;
+        text-decoration: none;
+      }
+    }
+
+    b {
+      font-weight: 600;
+    }
+  }
+  .iconLoading {
+    animation: identifier 0.5s infinite linear;
+    @keyframes identifier {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  }
+}
+.header {
+  margin-bottom: 20px;
+}

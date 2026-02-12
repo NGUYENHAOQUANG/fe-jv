@@ -1,0 +1,167 @@
+@import "@styles/variable.module.scss";
+@import "@styles/mixin.module.scss";
+
+.boxImage {
+  // SỬA LẠI ĐOẠN NÀY
+  width: 100%; // Chiếm hết chiều rộng khung chứa nó
+  max-width: 300px; // Nhưng không to quá 300px
+  height: 350px; // Giữ chiều cao cố định để ảnh đều nhau
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto; // Căn giữa nếu khung chứa to hơn
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // Cắt ảnh đẹp, không bị méo
+  }
+
+  // Responsive chiều cao trên mobile để không bị dài quá
+  @media (max-width: 768px) {
+    height: auto;
+    aspect-ratio: 3/4;
+  }
+
+  // ... (Phần hover giữ nguyên code cũ của bạn)
+  .showImageHover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    cursor: pointer;
+  }
+
+  &:hover .showImageHover {
+    opacity: 1;
+  }
+
+  &:hover .showFunctionHover {
+    opacity: 1;
+    transform: translate(0px);
+  }
+
+  .showFunctionHover {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 45px;
+    height: auto;
+    background-color: white;
+    @include flex_box_custom(center, center, 0px);
+    flex-direction: column;
+    transform: translate(50px);
+    opacity: 0;
+    transition: transform 0.5s ease-in-out, opacity 0.35s ease-in-out;
+    padding: 5px 0;
+  }
+
+  .showFunctionHoverItems {
+    width: 100%;
+    height: 40px;
+    @include flex_box_custom(center, center, 0px);
+    cursor: pointer;
+
+    &:hover {
+      background-color: #e0e1e3;
+    }
+  }
+}
+
+// ... (Các class title, price, boxSize... giữ nguyên code cũ)
+.title {
+  font-size: 16px;
+  color: $four_color;
+  margin: 0 0 5px;
+  padding-top: 5px;
+  text-align: center;
+}
+
+.price {
+  font-size: 14px;
+  color: $thr_color;
+  margin: 0 0 7px;
+  text-align: center;
+}
+
+.boxSize {
+  @include flex_box_custom(center, center, 10px);
+  padding-top: 10px;
+  flex-wrap: wrap; // Cho phép size xuống dòng nếu nhiều quá
+
+  .size {
+    @include flex_box_custom(center, center, 0px);
+    border: 1px solid #e1e1e1;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    color: $thr_color;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    &:hover {
+      border-color: $primary_color;
+    }
+  }
+  .actives {
+    border-color: $primary_color;
+    background-color: $primary_color;
+    color: white;
+  }
+
+  .clear {
+    position: absolute;
+    right: 0px;
+    font-size: 12px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    &:hover {
+      text-decoration: underline;
+      opacity: 0.8;
+    }
+  }
+}
+
+.boxBtn {
+  margin: 10px auto;
+  width: 100%;
+  @include flex_box_custom(center, center, 10px);
+}
+
+.layoutList {
+  @include flex_box_custom(flex-start, center, 16px);
+  border: #e0e1e3 1px solid;
+  padding: 5px 5px;
+  width: 100%; // Đảm bảo full width
+
+  button {
+    width: 100%;
+  }
+
+  &:nth-child(1) {
+    margin-top: 20px;
+  }
+
+  .content {
+    @include flex_box_custom(flex-start, flex-start, 5px);
+    flex-direction: column;
+    flex: 1; // Để content chiếm phần còn lại
+
+    .title {
+      text-align: left;
+    }
+    .clear {
+      right: 0px;
+      font-size: 12px;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      &:hover {
+        text-decoration: underline;
+        opacity: 0.8;
+      }
+    }
+  }
+}

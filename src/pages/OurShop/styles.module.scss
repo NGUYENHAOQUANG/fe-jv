@@ -1,0 +1,30 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  padding-top: 80px;
+  padding-bottom: 40px; // Thêm khoảng dưới
+  width: 100%;
+  max-width: 1200px; // Giới hạn chiều rộng trang web
+  margin: 0 auto; // Căn giữa trang
+  padding-left: 15px; // Padding an toàn cho mobile
+  padding-right: 15px;
+
+  @media (max-width: 768px) {
+    padding-top: 60px; // Header mobile thường nhỏ hơn
+  }
+
+  .functionBox {
+    @include flex_box_custom(space-between, center);
+    margin-top: 20px;
+    font-size: 14px;
+    color: $thr_color;
+    font-weight: 300;
+    cursor: pointer;
+
+    .specialText {
+      color: $primary_color;
+      font-weight: 400;
+    }
+  }
+}

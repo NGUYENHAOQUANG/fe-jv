@@ -1,0 +1,98 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  @include flex_box_custom(center, center, 15px);
+  width: 100%;
+  flex-direction: column;
+  padding: 20px 10px; // Thêm padding 2 bên để không bị sát lề màn hình
+  box-sizing: border-box;
+}
+
+.containerTime {
+  @include flex_box_custom(center, center, 10px);
+  flex-wrap: wrap; // Cho phép xuống dòng nếu cần thiết (phòng hờ)
+
+  // Responsive: Giảm khoảng cách giữa các ô trên mobile
+  @media (max-width: 480px) {
+    gap: 6px;
+  }
+}
+
+.containerTimeItem {
+  height: 40px;
+  width: 110px; // Kích thước Desktop giữ nguyên
+  background-color: $white-color;
+  @include flex_box_custom(center, center, 0px);
+  padding: 0 5px;
+  border-radius: 5px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+
+  // --- RESPONSIVE ---
+  @media (max-width: 768px) {
+    width: 90px; // Tablet: nhỏ hơn chút
+  }
+
+  @media (max-width: 480px) {
+    // Mobile: Quan trọng nhất ở đây
+    width: 70px; // Thu nhỏ chiều ngang để vừa 4 ô một hàng
+    height: 55px; // Tăng chiều cao để xếp số và chữ chồng lên nhau
+    padding: 5px 2px;
+  }
+}
+
+// Class mới để bọc nội dung bên trong ô
+.boxContent {
+  display: flex;
+  flex-direction: row; // Mặc định Desktop nằm ngang
+  align-items: center;
+  gap: 5px;
+
+  @media (max-width: 480px) {
+    flex-direction: column; // Mobile: Xếp dọc (Số trên, Chữ dưới)
+    gap: 0px;
+    line-height: 1.2;
+  }
+}
+
+.timeNumber {
+  font-weight: 600;
+  font-size: 16px;
+  color: #222;
+
+  @media (max-width: 480px) {
+    font-size: 18px; // Số to rõ trên mobile
+  }
+}
+
+.timeText {
+  color: #888;
+  text-transform: capitalize;
+  font-size: 14px;
+
+  @media (max-width: 480px) {
+    font-size: 10px; // Chữ bé lại để vừa ô
+  }
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 400;
+  text-transform: capitalize;
+  line-height: 40px;
+  color: #222;
+  text-align: center; // Căn giữa tiêu đề
+
+  // Responsive tiêu đề
+  @media (max-width: 768px) {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 20px; // Giảm size chữ trên mobile
+    line-height: 28px;
+    margin-bottom: 10px;
+    padding: 0 10px; // Tránh chữ dính lề
+  }
+}

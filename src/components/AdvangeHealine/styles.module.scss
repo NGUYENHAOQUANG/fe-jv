@@ -1,0 +1,52 @@
+@import "../../assets/styles/mixin.module";
+@import "../../assets/styles/variable.module";
+
+.container {
+  width: 100%;
+  max-width: 1250px;
+  height: auto;
+  min-height: 109px;
+  padding: 15px;
+  margin-top: 9vh;
+  @include flex_box_custom(center, center, 10px);
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.headLine {
+  border-top: 2px solid #e1e1e1;
+  border-bottom: 2px solid #e1e1e1;
+  height: 6px;
+  width: 100%;
+}
+
+.middleBox {
+  @include flex_box_custom(center, center, 10px);
+  flex-direction: column;
+  padding: 0 40px;
+  background-color: $white_color;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  @media (max-width: 768px) {
+    position: relative;
+    top: 0;
+    transform: none;
+    margin-bottom: 10px;
+    padding: 0 10px;
+  }
+}
+
+.title {
+  font-size: 24px;
+  color: $primary_color;
+  text-align: center;
+}
+
+.des {
+  font-size: 14px;
+  text-transform: uppercase;
+  text-align: center;
+}

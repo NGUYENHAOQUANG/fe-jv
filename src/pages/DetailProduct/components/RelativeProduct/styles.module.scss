@@ -1,0 +1,7 @@
+@import "@styles/variable.module.scss";
+@import "@styles/mixin.module.scss";
+
+.container {
+  @include flex_box_custom(center, center, 10px);
+  padding: 20px 0px;
+}

@@ -1,0 +1,32 @@
+@import "@styles/variable.module.scss";
+@import "@styles/mixin.module.scss";
+
+.bannerAboutUs {
+  background-image: url("../../assets/images/banner_aboutus.jpeg");
+  width: 100%; // QUAN TRỌNG: Sửa 100vw thành 100%
+  height: 500px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  margin-top: 100px;
+  box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.2);
+
+  @media (max-width: 768px) {
+    height: 300px;
+    margin-top: 50px;
+  }
+}
+
+.featureContainer {
+  display: flex;
+  justify-content: space-between; // Căn đều 2 bên
+  flex-wrap: wrap; // Cho phép xuống dòng
+  margin: 80px auto 100px auto;
+  max-width: 1250px;
+  padding: 0 20px;
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    margin: 50px auto;
+  }
+}

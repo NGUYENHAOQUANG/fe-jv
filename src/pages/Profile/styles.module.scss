@@ -1,0 +1,76 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+// Container chính của trang Profile
+.container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); // Đổ bóng nhẹ cho đẹp
+  font-family: "DM Sans", sans-serif;
+
+  // Responsive cho mobile
+  @media (max-width: 768px) {
+    margin-top: 80px !important; // Điều chỉnh margin top trên mobile
+    padding: 15px !important;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 15px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; // Khoảng cách đều giữa các dòng input
+  }
+}
+
+// Style cho các hàng input (ví dụ hàng chứa First Name + Last Name)
+.formRow {
+  display: flex;
+  gap: 20px;
+
+  @media (max-width: 600px) {
+    flex-direction: column; // Xuống dòng trên màn hình nhỏ
+    gap: 15px;
+  }
+
+  // Mỗi input trong hàng chiếm 50%
+  > div {
+    flex: 1;
+    width: 100%; // Đảm bảo full width khi xuống dòng
+  }
+}
+
+// Wrapper cho từng Input (để căn chỉnh label và input)
+.inputGroup {
+  margin-bottom: 15px;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #555;
+  }
+}
+
+// Tùy chỉnh nút Lưu
+button[type="submit"] {
+  margin-top: 10px;
+  align-self: center; // Căn giữa nút
+  min-width: 200px; // Độ rộng tối thiểu
+
+  // Hiệu ứng hover (nếu Button component chưa có)
+  transition: transform 0.2s ease;
+  &:hover {
+    transform: translateY(-2px);
+  }
+}

@@ -1,0 +1,15 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.btn {
+  border: none;
+  padding: 5px 12px;
+  font-size: 14px;
+  color: #222222;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background: black;
+    color: $white_color;
+  }
+}

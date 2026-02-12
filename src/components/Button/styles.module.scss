@@ -1,0 +1,35 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.btn {
+  @include btn(100%, 41px, 5px, $primary_color);
+  font-size: 14px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  padding: 13px 30px;
+  width: auto;
+}
+
+.primaryBtn {
+  background-color: $primary_color;
+  color: $white_color;
+
+  &:hover {
+    background-color: transparent;
+    color: $primary_color;
+    border: 1px solid $primary_color;
+  }
+}
+
+.secondaryBtn {
+  background-color: transparent;
+  color: $primary_color;
+  border: 1px solid $primary_color;
+
+  &:hover {
+    background-color: $primary-color;
+    color: $white_color;
+    border: 1px solid $primary_color;
+  }
+}

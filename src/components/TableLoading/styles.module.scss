@@ -1,0 +1,36 @@
+// Container này sẽ lấp đầy 100% không gian của cha nó (loadingOverlay)
+.loaderContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+// Hiệu ứng vòng xoay Dual Ring (Đen & Xám)
+.dualRing {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+
+  &:after {
+    content: " ";
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin: 4px;
+    border-radius: 50%;
+    border: 4px solid #222; // Màu chính
+    border-color: #222 transparent #222 transparent; // Tạo khoảng hở
+    animation: dual-ring-spin 1.2s linear infinite;
+  }
+}
+
+@keyframes dual-ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

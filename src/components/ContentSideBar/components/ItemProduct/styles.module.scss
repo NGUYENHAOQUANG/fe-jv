@@ -1,0 +1,76 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+.container {
+  width: 100%;
+  flex-direction: column;
+  position: relative;
+
+  .icon {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    transform: translateX(50px);
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .boxImage {
+    @include flex_box_custom(start, start, 20px);
+
+    padding: 20px 15px;
+    transition: all 0.3s ease-in-out;
+
+    img {
+      width: 70px;
+      height: 80px;
+    }
+
+    .title {
+      font-size: 14px;
+      color: $primary_color;
+      margin-bottom: 15px;
+      width: 100%;
+    }
+
+    .prices {
+      font-size: 14px;
+      color: $thr_color;
+    }
+
+    &:hover {
+      cursor: pointer;
+      background-color: #f7f7f7;
+    }
+
+    &:hover .icon {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+.overlayLoading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: 1000;
+
+  .iconLoading {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: identifier 0.3s infinite linear;
+  }
+}
+
+@keyframes identifier {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

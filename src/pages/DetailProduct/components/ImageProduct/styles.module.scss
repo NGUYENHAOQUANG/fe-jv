@@ -1,0 +1,44 @@
+@import "@styles/variable.module.scss";
+@import "@styles/mixin.module.scss";
+
+.container {
+  padding-top: 15px;
+  padding-bottom: 15px;
+  @include flex_box_custom(start, start, 10px);
+  flex-wrap: wrap;
+
+  // DESKTOP: Giữ nguyên kích thước cũ
+  width: 50%;
+  min-height: 712px;
+
+  // RESPONSIVE
+  @media (max-width: 1024px) {
+    width: 100%; // Full chiều rộng trên Tablet/Mobile
+    min-height: auto; // Bỏ chiều cao tối thiểu cứng
+    justify-content: center; // Căn giữa ảnh
+  }
+
+  p {
+    display: none !important;
+  }
+}
+
+// Xử lý ảnh bên trong (nếu dùng thư viện ImageZoom)
+:global {
+  .container > div {
+    @media (max-width: 768px) {
+      width: 48% !important; // Mobile: 2 ảnh/hàng
+    }
+    @media (max-width: 480px) {
+      width: 100% !important; // Mobile nhỏ: 1 ảnh/hàng
+    }
+  }
+}
+
+.skeletonGrid {
+  display: grid;
+  // Dùng 1fr để tự co giãn thay vì px cứng
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+}

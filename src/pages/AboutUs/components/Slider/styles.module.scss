@@ -1,0 +1,74 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  width: 100%;
+  max-width: 1250px; // Giới hạn chiều rộng để slider không bị bè ra quá trên màn to
+  margin: 100px auto 0 auto; // Căn giữa container
+  overflow: hidden; // Ẩn phần hình ảnh tràn ra ngoài
+  padding: 20px 0; // Padding trên dưới để hiệu ứng hover không bị cắt
+
+  // Responsive: Giảm khoảng cách margin trên mobile
+  @media (max-width: 768px) {
+    margin-top: 50px;
+  }
+
+  // Khi di chuột vào thì dừng chạy để người dùng xem/click
+  &:hover .track {
+    animation-play-state: paused;
+  }
+
+  .track {
+    display: flex;
+    gap: 60px; // Khoảng cách giữa các ảnh trên Desktop
+    width: max-content; // Đảm bảo track đủ rộng chứa hết ảnh
+    animation: scroll 30s linear infinite; // Tăng thời gian lên 30s cho mượt
+
+    // Responsive: Giảm khoảng cách trên Mobile
+    @media (max-width: 768px) {
+      gap: 30px;
+      animation-duration: 20s; // Chạy nhanh hơn xíu trên mobile vì quãng đường ngắn hơn
+    }
+  }
+
+  // Áp dụng cho thẻ img (hoặc class .card nếu bạn dùng trong JSX)
+  .track img {
+    flex-shrink: 0; // Đảm bảo ảnh không bị co lại
+    width: 180px;
+    height: 160px;
+    border-radius: 10px;
+    object-fit: contain; // Dùng contain để logo không bị cắt, hoặc cover nếu là ảnh chụp
+    border: 1px solid #e1e1e1;
+    padding: 15px; // Tăng padding chút cho đẹp
+    background-color: #fff; // Thêm nền trắng an toàn
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+      border-color: $primary-color;
+      transform: translateY(-5px) scale(1.05); // Nổi lên và phóng to nhẹ
+      box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1); // Bóng đổ mềm mại hơn
+    }
+
+    // Responsive: Ảnh nhỏ lại trên Mobile
+    @media (max-width: 768px) {
+      width: 140px;
+      height: 120px;
+      padding: 10px;
+    }
+  }
+
+  /* Animation trượt ngang vô tận 
+     Logic: Dịch chuyển từ 0 đến -50% chiều dài track.
+     Điều kiện: Trong JSX bạn phải duplicate (nhân đôi) danh sách ảnh.
+     Ví dụ: [Img1, Img2, Img3] -> render thành [Img1, Img2, Img3, Img1, Img2, Img3]
+  */
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}

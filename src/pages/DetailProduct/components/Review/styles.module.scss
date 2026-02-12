@@ -1,0 +1,116 @@
+@import "@styles/variable.module.scss";
+@import "@styles/mixin.module.scss";
+
+.containerReview {
+  .reviews {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e1e1e1;
+  }
+
+  .noreview {
+    font-size: 14px;
+    color: $thr_color;
+    margin-bottom: 20px;
+  }
+
+  .replyForm {
+    padding-top: 30px;
+
+    .commentReplyTitle {
+      font-size: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e1e1e1;
+      color: $thr_color;
+    }
+
+    .commentTotes {
+      font-size: 14px;
+      color: $thr_color;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      .commentFormCookiesConsent {
+        display: flex;
+        align-items: flex-start;
+        gap: 5px;
+
+        input {
+          margin-top: 3px;
+        }
+
+        span {
+          color: $thr_color;
+        }
+      }
+
+      .btnSubmit {
+        width: 100%;
+        max-width: 110px;
+      }
+    }
+  }
+}
+
+.formItem {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  .boxItemStar {
+    display: flex;
+    gap: 25px;
+  }
+
+  label {
+    color: $thr_color;
+
+    span {
+      color: #c62828;
+    }
+  }
+
+  input,
+  textarea {
+    border: 1px solid #e1e1e1;
+    padding: 8px 15px;
+    outline: none;
+
+    &:focus {
+      border: 1px solid $secondary_color;
+    }
+  }
+}
+
+.clear {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.activeDisabledBtn {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.activeDisabledBtn:hover {
+  background-color: #333 !important;
+  color: #fff;
+}
+
+.emptyData {
+  height: 977px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  p {
+    font-size: 24px;
+  }
+}

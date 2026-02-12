@@ -1,0 +1,45 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  @include flex_box_custom(center, center, 0px);
+  background-image: url(../../assets/images/Banner.jpeg);
+  height: 750px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+
+  @media (max-width: 768px) {
+    height: 400px; // Giảm chiều cao trên mobile
+  }
+}
+
+.content {
+  @include flex_box_custom(center, center, 20px);
+  flex-direction: column;
+  text-align: center;
+  padding: 0 15px;
+}
+
+.title {
+  font-size: 42px;
+  font-weight: bold;
+  color: $four_color;
+  font-weight: 400;
+
+  @media (max-width: 768px) {
+    font-size: 28px;
+  }
+}
+
+.des {
+  font-size: 16px;
+  color: $thr_color;
+  font-weight: 400;
+  margin-bottom: 25px;
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+  }
+}

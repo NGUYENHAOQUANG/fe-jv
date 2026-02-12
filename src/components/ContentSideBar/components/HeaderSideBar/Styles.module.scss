@@ -1,0 +1,14 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  @include flex_box_custom(center, center, 10px);
+  flex-direction: column;
+  margin-top: 20px;
+
+  .titles {
+    font-size: 18px;
+    text-transform: uppercase;
+    color: $thr_color;
+  }
+}

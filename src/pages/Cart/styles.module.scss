@@ -1,0 +1,21 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  @include flex_box_custom(
+    space-between,
+    flex-start,
+    30px
+  ); // Đổi cái thứ 2 thành flex-start để căn trên
+  width: 100%;
+  max-width: 1250px; // Giới hạn chiều rộng chuẩn
+  margin: 0 auto;
+  padding: 0 15px; // Padding an toàn
+  box-sizing: border-box;
+
+  // --- RESPONSIVE ---
+  @media (max-width: 1024px) {
+    flex-direction: column; // Xếp dọc trên Tablet/Mobile
+    align-items: center; // Căn giữa
+  }
+}

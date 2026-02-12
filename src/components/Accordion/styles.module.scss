@@ -1,0 +1,37 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  width: 100%;
+  .title {
+    @include flex_box_custom(flex-start, center, 20px);
+    padding: 9px 15px;
+    font-size: 14px;
+    color: #404040;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    &:hover {
+      color: #a8a6a6;
+    }
+  }
+  .actives {
+    background-color: #f7f7f7;
+  }
+
+  .contentMenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+    padding: 0 20px;
+  }
+
+  .contentMenuActive {
+    max-height: 1000px;
+    padding: 20px;
+  }
+
+  .borderBottom {
+    width: 100%;
+    border-bottom: 1px solid #e1e1e1;
+  }
+}

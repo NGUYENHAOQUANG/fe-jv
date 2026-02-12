@@ -1,0 +1,383 @@
+
+// src/pages/Admin/CategoryManager/styles.module.scss
+
+// 1. CONTAINER CHÍNH
+.container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+  height: 85vh; // Chiều cao cố định theo màn hình
+  display: flex;
+  flex-direction: column;
+  font-family: "DM Sans", sans-serif;
+}
+
+.headerAction {
+  flex-shrink: 0; // Không bị co lại
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  h3 {
+    font-size: 22px;
+    color: #1b2559;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// 2. TOOLBAR
+.toolbar {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+  background: #f8f9fa;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.searchBox {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 8px 15px;
+  transition: all 0.2s;
+
+  &:focus-within {
+    border-color: #222;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .searchIcon {
+    color: #adb5bd;
+    margin-right: 12px;
+  }
+  input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+    &::placeholder {
+      color: #adb5bd;
+    }
+  }
+  .clearIcon {
+    color: #adb5bd;
+    cursor: pointer;
+    &:hover {
+      color: #495057;
+    }
+  }
+}
+
+// 3. TABLE AREA
+.tableContainer {
+  position: relative;
+  flex: 1; // Chiếm hết khoảng trống còn lại
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tableWrapper {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+  }
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #f8f9fa;
+
+    th {
+      text-align: left;
+      padding: 16px 20px;
+      border-bottom: 2px solid #e9ecef;
+      color: #495057;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+  }
+
+  tbody td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f3f5;
+    vertical-align: middle;
+    color: #343a40;
+    font-size: 14px;
+  }
+
+  tbody tr:hover {
+    background: #f8f9fa;
+  }
+}
+
+.emptyMsg {
+  text-align: center;
+  padding: 60px !important;
+  color: #999;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.actionBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.btnIcon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  color: #495057;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #212529;
+    color: #fff;
+    border-color: #212529;
+  }
+  &.delete:hover {
+    background: #fa5252;
+    border-color: #fa5252;
+  }
+  &.edit:hover {
+    background: #228be6;
+    border-color: #228be6;
+  }
+}
+
+// 4. MODAL & FORM
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modalContent {
+  background: #fff;
+  width: 500px;
+  max-width: 95%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+}
+
+.modalHeader {
+  padding: 15px 30px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  h4 {
+    margin: 0;
+    font-size: 18px;
+    color: #212529;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .closeIcon {
+    font-size: 20px;
+    cursor: pointer;
+    color: #adb5bd;
+    transition: color 0.2s;
+    &:hover {
+      color: #fa5252;
+    }
+  }
+}
+
+.modalBody {
+  padding: 30px;
+  background: #fff;
+}
+
+.modalFooter {
+  padding: 15px 30px;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background: #f8f9fa;
+  .btnCancel {
+    padding: 10px 20px;
+    border: 1px solid #dee2e6;
+    background: #fff;
+    color: #495057;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    &:hover {
+      background: #f1f3f5;
+    }
+  }
+  .btnSubmit {
+    padding: 10px 20px;
+    border: none;
+    background: #212529;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    &:hover {
+      background: #343a40;
+    }
+  }
+}
+
+.formGroup {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #495057;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  input, textarea {
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+    &:focus {
+      border-color: #212529;
+      box-shadow: 0 0 0 3px rgba(33, 37, 41, 0.1);
+    }
+  }
+  textarea { height: 100px; resize: vertical; }
+}
+
+// 5. IMAGE UPLOAD STYLE (NEW ADDITION)
+.imageGrid {
+  display: grid;
+  // grid-template-columns: repeat(4, 1fr); // Default, override inline
+  gap: 15px;
+  margin-top: 5px;
+
+  .imageSlot {
+    aspect-ratio: 1/1; // Change to square for category
+    border: 2px dashed #dee2e6;
+    background: #f8f9fa;
+    border-radius: 8px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    
+    &:hover {
+      border-color: #212529;
+      background: #fff;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .slotLabel {
+      font-size: 11px;
+      color: #868e96;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    .removeImg {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #fff;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fa5252;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+  color: #495057;
+}
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}

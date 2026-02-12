@@ -1,0 +1,137 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  @include flex_box_custom(space-between, none, 20px);
+  flex-direction: column;
+  height: 98vh;
+  padding: 0px 20px 0px 30px;
+
+  .list {
+    overflow-y: scroll;
+    overflow-x: hidden;
+    flex: 1;
+  }
+
+  .btnContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .totalContainer {
+    @include flex_box_custom(space-between, center, 10px);
+    font-weight: 600;
+    font-size: 16px;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+  }
+
+  .noProduct {
+    @include flex_box_custom(center, center, 30px);
+    flex-direction: column;
+    margin-top: 80px;
+    color: $thr_color;
+  }
+}
+
+.listContainer {
+  position: relative;
+  .overlayLoading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.5);
+    z-index: 1000;
+
+    .iconLoading {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: identifier 0.3s infinite linear;
+    }
+  }
+}
+
+// --- STYLE GIỐNG WISTLIST (CÓ HOVER & POINTER) ---
+.itemCart {
+  display: flex;
+  gap: 15px;
+  padding: 15px 10px; // Thêm padding ngang để hiệu ứng hover đẹp hơn
+  border-bottom: 1px solid #eee;
+  cursor: pointer; // Biến con trỏ thành hình bàn tay cho cả khung
+  transition: background-color 0.2s ease-in-out; // Chuyển màu mượt mà
+
+  // Hiệu ứng đổi màu nền khi di chuột vào
+  &:hover {
+    background-color: #e1e1e1;
+  }
+
+  .imgBox {
+    width: 80px;
+    height: 100px;
+    flex-shrink: 0; // Đảm bảo ảnh không bị méo khi khung co lại
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+
+    h4 {
+      font-size: 14px;
+      color: $four_color;
+      margin-bottom: 3px;
+
+      &:hover {
+        color: $primary_color;
+      }
+    }
+
+    .variantInfo {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 3px;
+    }
+
+    .price {
+      font-size: 14px;
+      font-weight: bold;
+      color: $thr_color;
+      margin-bottom: 5px;
+    }
+
+    .removeBtn {
+      font-size: 12px;
+      color: #999;
+      cursor: pointer; // Pointer riêng cho nút xóa
+      text-decoration: underline;
+      align-self: flex-start;
+      position: relative;
+      z-index: 2; // Đảm bảo nút xóa nằm trên lớp hover của thẻ cha
+
+      &:hover {
+        color: red;
+      }
+    }
+  }
+}
+
+@keyframes identifier {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

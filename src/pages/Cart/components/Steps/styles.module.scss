@@ -1,0 +1,102 @@
+@import "@styles/variable.module.scss";
+@import "@styles/mixin.module.scss";
+
+.container {
+  @include flex_box_custom(center, center, 0px);
+  flex-direction: column;
+  margin-top: 83px;
+  margin-bottom: 40px;
+  background-color: #fafafa;
+  width: 100%; // Đảm bảo full width
+
+  .stepContainer {
+    @include flex_box_custom(center, center, 20px);
+    font-size: 1.5rem;
+    color: #9a9a9a;
+    text-align: center;
+    padding: 30px 0; // Đổi vw thành px cho ổn định
+    text-transform: uppercase;
+    font-weight: 400;
+    line-height: 1.4;
+    flex-wrap: wrap; // Cho phép xuống dòng nếu quá chật
+
+    .stepItem {
+      @include flex_box_custom(center, center, 20px);
+      cursor: pointer;
+
+      .circleStep {
+        @include flex_box_custom(center, center, 0px);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%; // Sửa 50px thành 50%
+        background-color: transparent;
+        color: #9a9a9a;
+        border: 1px solid #9a9a9a;
+        font-size: 18px;
+        transition: all 0.3s ease;
+        flex-shrink: 0; // Không bị méo
+      }
+
+      .activeStep {
+        background-color: #000;
+        color: #fff;
+        border-color: #000;
+      }
+
+      .contentStep {
+        color: #9a9a9a;
+        transition: all 0.3s ease;
+        white-space: nowrap; // Không xuống dòng chữ
+      }
+
+      .activeText {
+        color: #000;
+        font-weight: 400;
+      }
+
+      &:not(:last-child)::after {
+        content: "";
+        width: 150px;
+        height: 1px;
+        background-color: #9a9a9a;
+
+        // RESPONSIVE DÂY NỐI
+        @media (max-width: 768px) {
+          width: 40px; // Rút ngắn dây trên mobile
+        }
+        @media (max-width: 480px) {
+          display: none; // Ẩn dây trên màn hình quá nhỏ
+        }
+      }
+
+      &.disabledStep {
+        pointer-events: none;
+        opacity: 0.5;
+        cursor: not-allowed;
+        .circleStep {
+          border-color: #ccc;
+          color: #ccc;
+        }
+        .contentStep {
+          color: #ccc;
+        }
+      }
+    }
+
+    // RESPONSIVE TEXT SIZE
+    @media (max-width: 768px) {
+      font-size: 1rem;
+      gap: 10px;
+      .stepItem {
+        gap: 10px;
+      }
+    }
+  }
+
+  .notification {
+    padding-bottom: 40px;
+    text-align: center;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}

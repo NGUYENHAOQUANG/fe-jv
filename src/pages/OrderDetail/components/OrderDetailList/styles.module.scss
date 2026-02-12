@@ -1,0 +1,450 @@
+/* Giả định các biến màu, bạn có thể thay thế bằng file @styles/variable.module.scss của bạn */
+$border_color: #e5e5e5;
+$primary_text: #333;
+$secondary_text: #777;
+$link_color: #007bff;
+$danger_color: #e34444; // Màu đỏ giống nút "Hủy"
+$danger_hover: #c9302c;
+$disabled_bg: #ccc;
+$disabled_text: #888;
+$status_pending: #ffc107; // Màu vàng cho "Đang chuẩn bị"
+$status_shipped: #17a2b8; // Màu xanh cho "Đã giao"
+$status_cancelled: #6c757d; // Màu xám cho "Đã hủy"
+$status_processing: #007bff; // Màu xanh cho "Đang xử lý"
+
+.container {
+  width: 90%;
+  margin: 0 auto;
+  margin-top: 120px;
+  font-family: Arial, sans-serif;
+
+  h2 {
+    font-size: 24px;
+    color: $primary_text;
+    margin-bottom: 20px;
+  }
+}
+
+.tableWrapper {
+  overflow-x: auto; // Giúp bảng responsive trên mobile
+  min-width: 500px;
+}
+
+.orderTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: $primary_text;
+
+  th,
+  td {
+    border: 1px solid $border_color;
+    padding: 12px 15px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap; // Giữ nội dung trên 1 dòng
+  }
+
+  th {
+    background-color: #333;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    font-size: 13px;
+  }
+
+  tr:nth-child(even) {
+    background-color: #fdfdfd;
+  }
+}
+
+.detailsLink {
+  color: $link_color;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.cancelButton {
+  background-color: $danger_color;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: $danger_hover;
+  }
+
+  &:disabled {
+    background-color: $disabled_bg;
+    color: $disabled_text;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: 500;
+  font-size: 13px;
+
+  &.pending {
+    background-color: $status_pending;
+    color: #333;
+  }
+  &.processing {
+    background-color: $status_processing;
+  }
+  &.shipped {
+    background-color: $status_shipped;
+  }
+  &.delivered {
+    background-color: #28a745; // Màu xanh lá
+  }
+  &.cancelled {
+    background-color: $status_cancelled;
+  }
+}
+
+// Loader styles (giống file Cart của bạn)
+.loaderContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  width: 100%;
+}
+
+.iconLoading {
+  animation: identifier 0.5s infinite linear;
+}
+
+@keyframes identifier {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// Responsive cho mobile (ẩn header, hiển thị label)
+@media screen and (max-width: 768px) {
+  .orderTable {
+    border: 0;
+
+    thead {
+      display: none; // Ẩn header của bảng
+    }
+
+    tr {
+      display: block;
+      margin-bottom: 20px;
+      border: 1px solid $border_color;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    td {
+      display: flex; // Thay đổi layout
+      justify-content: space-between; // Căn chỉnh 2 bên
+      align-items: center;
+      padding: 10px 15px;
+      text-align: right; // Căn phải cho data
+      border: 0;
+      border-bottom: 1px solid $border_color;
+      font-size: 15px;
+      white-space: normal;
+
+      // Thêm label (lấy từ data-label)
+      &::before {
+        content: attr(data-label);
+        font-weight: 600;
+        text-align: left;
+        color: $secondary_text;
+        margin-right: 15px;
+      }
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    .cancelButton,
+    .detailsLink {
+      width: auto;
+    }
+  }
+}
+/* ... (Giữ nguyên tất cả style của bảng .orderTable, .cancelButton...) ... */
+
+/* --- STYLES MỚI CHO MODAL (POPUP) --- */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); // Lớp mờ overlay
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; // Hiển thị đè lên mọi thứ
+  padding: 20px;
+}
+
+.modalContent {
+  background-color: #fff;
+  padding: 20px 30px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.fadeOut {
+  animation: fadeOut 0.3s ease-in forwards;
+}
+
+// --- Keyframes ---
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+
+  h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #333;
+  }
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  line-height: 1;
+  color: #777;
+
+  &:hover {
+    color: #333;
+  }
+}
+
+.modalBody {
+  font-size: 15px;
+  color: #333;
+}
+
+.detailSection {
+  margin-bottom: 20px;
+
+  h4 {
+    font-size: 16px;
+    color: #333;
+    border-bottom: 1px dashed #e5e5e5;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin: 8px 0;
+    line-height: 1.6;
+
+    strong {
+      color: #555; // Làm cho nhãn đậm hơn một chút
+      min-width: 120px; // Căn chỉnh các nhãn
+      display: inline-block;
+    }
+  }
+}
+
+.totalAmount {
+  font-size: 18px;
+  font-weight: bold;
+  color: #e34444; // Màu đỏ giống nút Hủy
+  margin-left: 10px;
+}
+
+// Style cho bảng chi tiết sản phẩm bên trong modal
+.itemTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 10px;
+
+  th,
+  td {
+    border: 1px solid #e5e5e5;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    background-color: #f8f8f8;
+    font-weight: 600;
+  }
+
+  td {
+    white-space: normal; // Cho phép xuống dòng nếu tên SP quá dài
+  }
+}
+/* --- THÊM STYLES CHO FORM EDIT --- */
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.editButton {
+  background-color: #007bff; // Màu xanh dương
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; // Khoảng cách giữa các dòng
+  margin-top: 15px;
+}
+
+.formRow {
+  display: flex;
+  gap: 15px;
+
+  .formGroup {
+    flex: 1; // Chia đều 2 cột
+  }
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+  }
+}
+
+.editInput {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+
+  &:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+  }
+}
+
+.editButtonContainer {
+  display: flex;
+  justify-content: flex-end; // Căn phải
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 15px;
+  border-top: 1px solid $border_color;
+}
+
+.saveButton,
+.cancelEditButton {
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.saveButton {
+  background-color: #28a745; // Màu xanh lá
+  color: white;
+
+  &:hover {
+    background-color: #218838;
+  }
+
+  &:disabled {
+    background-color: $disabled_bg;
+    cursor: not-allowed;
+  }
+}
+
+.cancelEditButton {
+  background-color: #f1f1f1;
+  color: #333;
+
+  &:hover {
+    background-color: #e5e5e5;
+  }
+}

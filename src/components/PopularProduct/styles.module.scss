@@ -1,0 +1,12 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 15px; // Khoảng cách đều nhau
+  margin-top: 20px;
+  flex-wrap: wrap; // Cho phép xuống dòng
+  width: 100%;
+}

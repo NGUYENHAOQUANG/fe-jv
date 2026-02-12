@@ -1,0 +1,227 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.footerWrapper {
+  background-color: #1a1a1a; // Màu nền đen xám hiện đại (Dark Theme)
+  color: #b3b3b3; // Màu chữ xám nhạt
+  margin-top: 100px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+// --- PHẦN TRÊN ---
+.topSection {
+  padding: 80px 0 60px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); // Đường kẻ mờ ngăn cách
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr; // Chia cột theo tỷ lệ
+  gap: 40px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr; // Tablet: 2 cột
+    gap: 50px;
+  }
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr; // Mobile: 1 cột
+    text-align: center;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+
+  h3 {
+    color: $white-color;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+}
+
+// Cột 1: Brand & Contact
+.brandInfo {
+  margin-bottom: 25px;
+
+  .shopIconWrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: $white-color;
+    font-weight: 600;
+    margin-bottom: 12px;
+
+    @media (max-width: 768px) {
+      justify-content: center;
+    }
+  }
+}
+
+.contactInfo {
+  p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+
+    @media (max-width: 768px) {
+      justify-content: center;
+    }
+
+    svg {
+      color: $primary-color;
+      font-size: 16px;
+    }
+  }
+}
+
+// Cột 2 & 3: Link List
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  a {
+    text-decoration: none;
+    color: #b3b3b3;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: $white-color;
+      transform: translateX(5px); // Hiệu ứng trượt sang phải
+      padding-left: 5px;
+    }
+  }
+}
+
+// Cột 4: Newsletter
+.newsletterSection {
+  margin-bottom: 30px;
+
+  p {
+    margin-bottom: 15px;
+    font-size: 13px;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  position: relative;
+
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    padding-right: 50px;
+    background-color: rgba(255, 255, 255, 0.05); // Nền trong suốt nhẹ
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: $white-color;
+    outline: none;
+    transition: border-color 0.3s ease;
+
+    &::placeholder {
+      color: #666;
+    }
+    &:focus {
+      border-color: $primary-color;
+    }
+  }
+
+  button {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: $primary-color;
+    cursor: pointer;
+    padding: 8px;
+    font-size: 16px;
+
+    &:hover {
+      color: $white-color;
+    }
+  }
+}
+
+.socialGroup {
+  .icons {
+    display: flex;
+    gap: 15px;
+
+    @media (max-width: 768px) {
+      justify-content: center;
+    }
+
+    a {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      color: $white-color;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: $primary-color;
+        transform: translateY(-3px); // Nảy lên khi hover
+      }
+    }
+  }
+}
+
+// --- PHẦN DƯỚI ---
+.bottomSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+.paymentImg {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  span {
+    font-size: 12px;
+    font-weight: 600;
+    color: $white-color;
+  }
+
+  img {
+    height: 25px;
+    filter: brightness(0.8); // Làm dịu màu ảnh thanh toán
+  }
+}
+
+.copyright {
+  p {
+    font-size: 13px;
+    color: #666;
+
+    strong {
+      color: #999;
+    }
+  }
+}

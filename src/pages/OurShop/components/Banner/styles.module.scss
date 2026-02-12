@@ -1,0 +1,31 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+
+.container {
+  @include flex_box_custom(center, center);
+  width: 100%;
+
+  min-height: 280px;
+
+  background-image: url("@/assets/icons/images/Banner_OurShop.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-top: 10px;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  // Responsive: Tablet
+  @media (max-width: 768px) {
+    min-height: 200px;
+    margin-top: 0;
+  }
+
+  // Responsive: Mobile
+  @media (max-width: 480px) {
+    height: auto;
+    min-height: 150px;
+    padding: 30px 10px;
+  }
+}

@@ -1,0 +1,15 @@
+@import "@styles/variable.module.scss";
+@import "@styles/mixin.module.scss";
+
+table {
+  width: 100%;
+  padding: 20px 0px;
+  tr {
+    td:not(:nth-last-child(2)),
+    td:not(:last-child) {
+      width: 50%;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e1e1e1;
+    }
+  }
+}

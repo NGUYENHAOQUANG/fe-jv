@@ -1,0 +1,576 @@
+// 1. Container chính
+.container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+  min-height: 85vh;
+  font-family: "DM Sans", sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.headerAction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  h3 {
+    font-size: 22px;
+    color: #1b2559;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.loadingCenter {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+// --- 2. TOOLBAR (SEARCH & FILTERS) ---
+.toolbarContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+  background: #f8f9fa;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  align-items: center;
+  justify-content: space-between;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.searchBox {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 10px 15px;
+  transition: border 0.2s;
+  &:focus-within {
+    border-color: #222;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+  }
+  .icon {
+    color: #adb5bd;
+    margin-right: 10px;
+  }
+  input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+    &::placeholder {
+      color: #adb5bd;
+    }
+  }
+  .clear {
+    color: #ccc;
+    cursor: pointer;
+    &:hover {
+      color: #495057;
+    }
+  }
+}
+
+.filtersGroup {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.selectWrapper select {
+  padding: 10px 15px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #495057;
+  outline: none;
+  cursor: pointer;
+  background: #fff;
+  &:focus {
+    border-color: #222;
+  }
+}
+
+.dateWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 0 10px;
+  .calIcon {
+    color: #adb5bd;
+  }
+  input {
+    border: none;
+    padding: 10px 5px;
+    outline: none;
+    font-size: 13px;
+    color: #495057;
+    font-family: inherit;
+  }
+  .sep {
+    color: #adb5bd;
+  }
+}
+
+// --- 3. TABLE AREA (FIXED HEIGHT) ---
+.tableContainer {
+  position: relative;
+  flex: 1; // Chiếm khoảng trống còn lại
+  min-height: 500px; // Chiều cao tối thiểu
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.tableWrapper {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  // Scrollbar đẹp
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #f8f9fa;
+    th {
+      text-align: left;
+      padding: 16px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 2px solid #e9ecef;
+      color: #495057;
+      white-space: nowrap;
+    }
+  }
+  tbody td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f3f5;
+    vertical-align: middle;
+    color: #343a40;
+    font-size: 14px;
+  }
+  tbody tr:hover {
+    background: #f8f9fa;
+  }
+}
+
+.emptyMsg {
+  text-align: center;
+  padding: 60px !important;
+  color: #999;
+  font-size: 16px;
+  font-style: italic;
+}
+
+// --- 4. COLUMNS ---
+.orderId {
+  font-weight: 700;
+  color: #4318ff;
+}
+.customerInfo {
+  display: flex;
+  flex-direction: column;
+  .name {
+    font-weight: 600;
+  }
+  .phone {
+    font-size: 12px;
+    color: #a3aed0;
+  }
+}
+.amount {
+  font-weight: 700;
+  color: #1b2559;
+}
+.paymentInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  .method {
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    color: #a3aed0;
+  }
+  .payStatus {
+    font-size: 11px;
+    font-weight: 600;
+    &.paid {
+      color: #05cd99;
+    }
+    &.unpaid {
+      color: #ffb547;
+    }
+  }
+}
+
+// --- 5. BADGES ---
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+  &.pending {
+    background: #fff8e1;
+    color: #ffb547;
+  }
+  &.processing {
+    background: #e3f2fd;
+    color: #4318ff;
+  }
+  &.shipped {
+    background: #f3e5f5;
+    color: #9c27b0;
+  }
+  &.delivered {
+    background: #e9fbf3;
+    color: #05cd99;
+  }
+  &.cancelled {
+    background: #feefee;
+    color: #ee5d50;
+  }
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// --- 6. ACTIONS ---
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.statusSelect {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  font-size: 13px;
+  color: #333;
+  outline: none;
+  cursor: pointer;
+  background: #fff;
+  transition: border 0.2s;
+  &:hover {
+    border-color: #4318ff;
+  }
+  &:focus {
+    border-color: #4318ff;
+  }
+}
+.btnView {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #e0e5f2;
+  background: #fff;
+  color: #4318ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  &:hover {
+    background: #4318ff;
+    color: #fff;
+    border-color: #4318ff;
+  }
+}
+
+// --- 7. PAGINATION ---
+.pagination {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  .pageBtn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dee2e6;
+    background: #fff;
+    color: #495057;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 6px;
+    &:hover:not(:disabled) {
+      border-color: #212529;
+      color: #212529;
+      background: #f8f9fa;
+    }
+    &.active {
+      background: #212529;
+      color: #fff;
+      border-color: #212529;
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// --- 8. MODAL ---
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+.modalContent {
+  background: #fff;
+  width: 650px;
+  max-width: 95%;
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+
+  .modalHeader {
+    padding: 15px 25px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    h4 {
+      margin: 0;
+      font-size: 16px;
+      color: #1b2559;
+      font-weight: 700;
+    }
+    .closeIcon {
+      cursor: pointer;
+      color: #a3aed0;
+      font-size: 18px;
+      transition: color 0.2s;
+      &:hover {
+        color: #dc2626;
+      }
+    }
+  }
+
+  .modalBody {
+    padding: 20px 25px;
+    overflow-y: auto;
+    .infoGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+      .infoBox {
+        background: #f9fafb;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #f0f0f0;
+        h5 {
+          margin: 0 0 10px 0;
+          font-size: 12px;
+          color: #4318ff;
+          text-transform: uppercase;
+          font-weight: 700;
+        }
+        p {
+          margin: 6px 0;
+          font-size: 13px;
+          color: #333;
+          line-height: 1.4;
+          word-break: break-word;
+          strong {
+            color: #555;
+            font-weight: 600;
+            min-width: 70px;
+            display: inline-block;
+          }
+        }
+      }
+    }
+
+    .productsTitle {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      color: #1b2559;
+      border-bottom: 2px solid #f4f7fe;
+      padding-bottom: 8px;
+      display: inline-block;
+    }
+    .productsList {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      .productItem {
+        display: flex;
+        align-items: center;
+        padding: 10px 15px;
+        border-bottom: 1px solid #eee;
+        gap: 15px;
+        transition: background 0.2s;
+        &:hover {
+          background: #fafcfe;
+        }
+        &:last-child {
+          border-bottom: none;
+        }
+        .imgWrapper {
+          width: 45px;
+          height: 45px;
+          border-radius: 6px;
+          border: 1px solid #e0e5f2;
+          background: #fff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          flex-shrink: 0;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+        .prodInfo {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          .prodName {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+          }
+          .prodVariant {
+            font-size: 11px;
+            color: #888;
+          }
+        }
+        .prodQty {
+          font-size: 13px;
+          color: #555;
+          font-weight: 600;
+          background: #f4f7fe;
+          padding: 2px 8px;
+          border-radius: 4px;
+          white-space: nowrap;
+        }
+        .prodPrice {
+          font-size: 13px;
+          font-weight: 700;
+          color: #1b2559;
+          min-width: 70px;
+          text-align: right;
+        }
+      }
+    }
+    .totalSection {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      padding-top: 10px;
+      border-top: 1px dashed #eee;
+      .totalPrice {
+        font-size: 20px;
+        color: #4318ff;
+        font-weight: 800;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

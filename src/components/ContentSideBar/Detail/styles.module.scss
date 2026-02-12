@@ -1,0 +1,110 @@
+@import "@styles/mixin.module.scss";
+@import "@styles/variable.module.scss";
+.container::-webkit-scrollbar {
+  display: none;
+}
+.container {
+  padding: 20px;
+  height: 100vh;
+  overflow-x: hidden;
+
+  .infoContainer {
+    @include flex_box_custom(center, flex-start, 20px);
+    flex-direction: column;
+    margin-top: 30px;
+
+    .name {
+      font-size: 24px;
+      color: $primary_color;
+    }
+
+    .price {
+      font-size: 20px;
+      color: $secondary_color;
+    }
+
+    .des {
+      font-size: 16px;
+      color: $thr_color;
+    }
+
+    .boxSizeContainer {
+      @include flex_box_custom(flex-start, flex-start, 5px);
+      flex-direction: column;
+      width: 100%;
+      .size {
+        font-size: 16px;
+        color: $thr_color;
+      }
+
+      .boxSize {
+        @include flex_box_custom(space-between, center, 10px);
+        margin-bottom: 20px;
+        width: 100%;
+
+        .boxName {
+          width: 30px;
+          height: 30px;
+          border: 1px solid #e1e1e1;
+          @include flex_box_custom(center, center, 0px);
+          font-size: 14px;
+          color: $thr_color;
+          cursor: pointer;
+          transition: all 0.2s ease-in-out;
+          &:hover {
+            border-color: $primary_color;
+          }
+        }
+        .active {
+          border-color: $primary_color;
+          background-color: $primary_color;
+          color: white;
+        }
+
+        .clear {
+          font-size: 12 px;
+          transition: all 0.2s ease-in-out;
+          cursor: pointer;
+
+          &:hover {
+            opacity: 0.7;
+          }
+        }
+      }
+    }
+  }
+
+  .btn {
+    @include flex_box_custom(flex-start, center, 20px);
+    flex-direction: column;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    button {
+      width: 100%;
+    }
+
+    .orBox {
+      @include flex_box_custom(space-between, center, 0px);
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 45%;
+        height: 1px;
+        background-color: #e1e1e1;
+        margin: 10px 0;
+      }
+      &::after {
+        content: "";
+        display: block;
+        width: 45%;
+        height: 1px;
+        background-color: #e1e1e1;
+        margin: 10px 0;
+      }
+    }
+  }
+}
